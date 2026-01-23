@@ -7,10 +7,14 @@ import { Observable } from 'rxjs';
   providedIn: 'root',
 })
 export class StudentsService{
+  apiUrl = "https://localhost:7012/api/Student";
 
   constructor(private http:HttpClient){}
 
 
-  getStudents():Observable<Student[]> {return this.http.get <Student[]> ("https://localhost:7012/api/Student")}
+  getStudents(p0: any):Observable<Student[]> {return this.http.get <Student[]> (this.apiUrl)}
+
+  addStudent  = (data:Student)=> this.http.post(this.apiUrl,data);
+  getStudentMethod =(id:number):Observable<Student> => this.http.get<Student>(this.apiUrl + '/' +id);
   
 }
