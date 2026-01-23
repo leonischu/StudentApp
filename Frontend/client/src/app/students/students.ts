@@ -3,11 +3,12 @@ import { Observable } from 'rxjs';
 import { StudentsService } from '../services/students';
 import { Student } from '../types/student';
 import { AsyncPipe, CommonModule } from '@angular/common';
+import { RouterLink, RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-students',
   standalone: true,
-  imports: [AsyncPipe,CommonModule],
+  imports: [AsyncPipe,CommonModule,RouterLink,RouterOutlet ],
   templateUrl: './students.html',
   styleUrl: './students.css',
 })
