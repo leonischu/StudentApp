@@ -18,8 +18,12 @@ export class Students implements OnInit {
   students$!:Observable<Student[]>
  studentService = inject(StudentsService)
 ngOnInit(): void {
-   this.students$= this.studentService.getStudents()
+    this.getStudents();
     
+  }
+
+  private getStudents(): void {
+    this.students$ = this.studentService.getStudents()
   }
 
 

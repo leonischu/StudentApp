@@ -7,7 +7,12 @@ export const routes: Routes = [
         path:'students',
         component:Students
     
-    }
+    },
+    {
+        path:'students/form',
+        component:StudentForm
+    
+    },
     {
         path:'students/:id',
         component:StudentForm

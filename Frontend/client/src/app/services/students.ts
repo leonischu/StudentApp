@@ -12,7 +12,7 @@ export class StudentsService{
   constructor(private http:HttpClient){}
 
 
-  getStudents(p0: any):Observable<Student[]> {return this.http.get <Student[]> (this.apiUrl)}
+  getStudents():Observable<Student[]> {return this.http.get <Student[]> (this.apiUrl)}
 
   addStudent  = (data:Student)=> this.http.post(this.apiUrl,data);
   getStudentMethod =(id:number):Observable<Student> => this.http.get<Student>(this.apiUrl + '/' +id);

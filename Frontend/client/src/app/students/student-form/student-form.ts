@@ -1,7 +1,7 @@
 import { JsonPipe } from '@angular/common';
 import { Component, inject, OnDestroy, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { StudentsService } from '../../services/students';
 import { Subscription } from 'rxjs';
 
@@ -14,19 +14,31 @@ import { Subscription } from 'rxjs';
 export class StudentForm implements OnInit ,OnDestroy{
   form!:FormGroup;
   studentformSubscription!:Subscription;
+  paramSubscription!:Subscription;
   studentService = inject(StudentsService);
   isEdit= false;
 
-  constructor(private fb:FormBuilder, private activatedRouter:ActivatedRoute){
+  constructor(private fb:FormBuilder, private activatedRouter:ActivatedRoute,private router:Router ){
 
   }
   ngOnDestroy(): void {
+
+    if(this.studentformSubscription){
     this.studentformSubscription.unsubscribe();
+    }
+    if(this.paramSubscription){
+      this.paramSubscription.unsubscribe();
+    }
+
+
+
+
   }
   onSubmit(){
    this.studentformSubscription= this.studentService.addStudent(this.form.value).subscribe({
       next:(response) =>{
         console.log(response);
+        this.router.navigateByUrl('/students');
       },
       error:err =>{
         console.log(err);
@@ -35,11 +47,13 @@ export class StudentForm implements OnInit ,OnDestroy{
   }
   ngOnInit(): void {
 
-    this.activatedRouter.params.subscribe(
+   this.paramSubscription = this.activatedRouter.params.subscribe(
       {
         next:(response) =>{
           console.log(response ['id']);
-          this.studentService.getStudents(response['id']).subscribe({
+          let id = response['id'];
+          if(!id) return;
+          this.studentService.getStudentMethod(id).subscribe({
             next:(response: any) =>{
               this.form.patchValue(response);
             }, error:(err: any) =>{
