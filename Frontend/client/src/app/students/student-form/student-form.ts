@@ -4,6 +4,7 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { StudentsService } from '../../services/students';
 import { Subscription } from 'rxjs';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-student-form',
@@ -18,7 +19,7 @@ export class StudentForm implements OnInit ,OnDestroy{
   studentService = inject(StudentsService);
   isEdit= false;
 
-  constructor(private fb:FormBuilder, private activatedRouter:ActivatedRoute,private router:Router ){
+  constructor(private fb:FormBuilder, private activatedRouter:ActivatedRoute,private router:Router,private toasterService:ToastrService ){
 
   }
   ngOnDestroy(): void {
@@ -38,6 +39,7 @@ export class StudentForm implements OnInit ,OnDestroy{
    this.studentformSubscription= this.studentService.addStudent(this.form.value).subscribe({
       next:(response) =>{
         console.log(response);
+        this.toasterService.success("Student sucessfully added")
         this.router.navigateByUrl('/students');
       },
       error:err =>{
