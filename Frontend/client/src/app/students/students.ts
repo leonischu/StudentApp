@@ -4,6 +4,7 @@ import { StudentsService } from '../services/students';
 import { Student } from '../types/student';
 import { AsyncPipe, CommonModule } from '@angular/common';
 import { RouterLink, RouterOutlet } from '@angular/router';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-students',
@@ -13,11 +14,11 @@ import { RouterLink, RouterOutlet } from '@angular/router';
   styleUrl: './students.css',
 })
 export class Students implements OnInit {
-  
+  toasterService!:ToastrService;
  
   students$!:Observable<Student[]>
  studentService = inject(StudentsService)
-ngOnInit(): void {
+    ngOnInit(): void {
     this.getStudents();
     
   }
@@ -27,4 +28,23 @@ ngOnInit(): void {
   }
 
 
+  
+   delete(id: number) {
+    console.log(id);
+    
+    this.studentService.deleteStudent(id).subscribe({
+      next: (response) => {
+        this.getStudents();
+        this.toasterService.success("Sucessfully Deleted");
+      },
+      error: err => {
+        console.log(err);
+        this.toasterService.success("Sucessfully Deleted");
+
+      }
+    })
+  }
+
 }
+
+

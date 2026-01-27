@@ -18,6 +18,7 @@ export class StudentForm implements OnInit ,OnDestroy{
   paramSubscription!:Subscription;
   studentService = inject(StudentsService);
   isEdit= false;
+    id=0;
 
   constructor(private fb:FormBuilder, private activatedRouter:ActivatedRoute,private router:Router,private toasterService:ToastrService ){
 
@@ -36,6 +37,8 @@ export class StudentForm implements OnInit ,OnDestroy{
 
   }
   onSubmit(){
+
+        if(!this.isEdit){
    this.studentformSubscription= this.studentService.addStudent(this.form.value).subscribe({
       next:(response) =>{
         console.log(response);
@@ -45,7 +48,16 @@ export class StudentForm implements OnInit ,OnDestroy{
       error:err =>{
         console.log(err);
       }
-    })
+    })}else{
+    this.studentService.editStudent(this.id,this.form.value).subscribe(
+      {next:value=>{
+        this.toasterService.success("Edited sucessfully");
+        this.router.navigateByUrl('/students')
+      },error:err=>{
+        this.toasterService.error('Unable to edit');
+      }}
+    )
+  }
   }
   ngOnInit(): void {
 
